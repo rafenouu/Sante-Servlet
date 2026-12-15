@@ -67,7 +67,7 @@
       </table>
       <button
         onclick="
-          window.location.href = '<?= request.getContextPath() ?> /patient'
+          window.location.href = '<%= request.getContextPath()%> /patient'
         "
       >
         - Liste des patients</button
