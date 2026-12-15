@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="fr">
   <head>
@@ -8,22 +6,32 @@
     <title>Formulaire patient</title>
   </head>
   <body>
-
     <h2>Formulaire patient</h2>
 
     <form action="/Sante_App/patient" method="post">
-      <table border="0">
+      <table border="1">
         <tr>
           <th>Nom</th>
-          <td><input type="text" name="nom" required /></td>
+          <td>
+            <input type="text" name="nom" style="width: 200px" required />
+          </td>
         </tr>
         <tr>
           <th>Prenom</th>
-          <td><input type="text" name="prenom" required /></td>
+          <td>
+            <input type="text" name="prenom" style="width: 200px" required />
+          </td>
         </tr>
         <tr>
           <th>Date de naissance</th>
-          <td><input type="date" name="dateNaissance" required /></td>
+          <td>
+            <input
+              type="date"
+              name="dateNaissance"
+              style="width: 200px"
+              required
+            />
+          </td>
         </tr>
         <tr>
           <th>Lieu de naissance</th>
@@ -41,23 +49,30 @@
         </tr>
         <tr>
           <th>Contact</th>
-          <td><input type="number" name="contact" /></td>
+          <td><input type="number" name="contact" style="width: 200px" /></td>
         </tr>
         <tr>
           <th>Numero CIN</th>
-          <td><input type="number" name="cin" /></td>
+          <td><input type="number" name="cin" style="width: 200px" /></td>
         </tr>
         <tr>
           <th>Adresse</th>
-          <td><input type="text" name="adresse" /></td>
+          <td><input type="text" name="adresse" style="width: 200px" /></td>
         </tr>
         <tr>
-          <th></th>
-          <td><button type="submit">Enregistrer</button></td>
+          <td colspan="2" style="text-align: center">
+            <button type="submit">Enregistrer</button>
+          </td>
         </tr>
       </table>
-      <a href="../patient">- Liste des patients</a><br /><br />
-      <input type="hidden" name="action" value="A">
+      <button
+        onclick="
+          window.location.href = '<?= request.getContextPath() ?> /patient'
+        "
+      >
+        - Liste des patients</button
+      ><br /><br />
+      <input type="hidden" name="action" value="A" />
     </form>
   </body>
 </html>

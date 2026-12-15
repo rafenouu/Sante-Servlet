@@ -17,8 +17,6 @@
         <title>Liste patient</title>
     </head>
     <body>
-    <h2>Liste des medecins</h2>
-        
         <%
             if (listSpecialites != null) {
             %>

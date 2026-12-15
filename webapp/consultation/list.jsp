@@ -22,6 +22,12 @@
     </head>
     <body>
         <%
+            if (exception != null) {
+        %>
+            <p class="error" style="color: red;"><%= exception.getMessage() %></p>
+            <a href="<%= request.getContextPath() %>/consultation">Retour a la liste</a>
+        <%
+            }
             if (listEtablissements != null && listPatients != null && listMedecins != null) {
         %>
         <h2>Filtre Consultation</h2>
@@ -29,25 +35,25 @@
             <input type="hidden" name="action" value="F">
 
             <label for="etablissement">Etablissement:</label>
-            <select id="etablissement" name="etablissement">
+            <select name="etablissement">
                 <option value="">-- Tous --</option>
                 <% for (EtablissementMedical e : listEtablissements) { %>
                 <option value="<%= e.getId() %>"><%= e.getLibelle() %></option>
                 <% } %>
             </select>
-            <br /><br />
+            <br />
 
             <label for="patient">Patient:</label>
-            <select id="patient" name="patient">
+            <select name="patient">
                 <option value="">-- Tous --</option>
                 <% for (Patient p : listPatients) { %>
                 <option value="<%= p.getId() %>"><%= p.getNom() %> <%= p.getPrenom() %></option>
                 <% } %>
             </select>
-            <br /><br />
+            <br />
 
             <label for="medecin">Medecin:</label>
-            <select id="medecin" name="medecin">
+            <select name="medecin">
                 <option value="">-- Tous --</option>
                 <% for (Medecin m : listMedecins) { %>
                 <option value="<%= m.getId() %>"><%= m.getNom() %> <%= m.getPrenom() %></option>
@@ -60,44 +66,43 @@
         <hr>
         <%
             }
-            if (exception != null) {
         %>
-        <p class="error" style="color: red;"><%= exception.getMessage() %></p>
-        <a href="<%= request.getContextPath() %>/consultation">Retour a la liste</a>
         <%
-            } else if (listConsultations != null) {
+            if (listConsultations != null) {
         %>
         <h2>Liste des Consultations</h2>
         <table border="1">
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Date</th>
-                    <th>Etablissement</th>
                     <th>Patient</th>
                     <th>Medecin</th>
+                    <th>Etablissement</th>
+                    <th>Date</th>
                 </tr>
             </thead>
             <tbody id="tbody">
-                <% if (!listConsultations.isEmpty()) {
-                    for (Consultation c : listConsultations) { %>
-                <tr id="consultation_<%= c.getId() %>">
-                    <td><%= c.getId() %></td>
-                    <td><%= sdf.format(c.getDateConsultation()) %></td>
-                    <td><%= c.getEtablissement().getLibelle() %></td>
-                    <td><%= c.getPatient().getNom() %> <%= c.getPatient().getPrenom() %></td>
-                    <td><%= c.getMedecin().getNom() %> <%= c.getMedecin().getPrenom() %></td>
-                    <td><button onclick="window.location.href = 'consultation?action=FICHE&id=<%= c.getId() %>'">Details</button></td>
-                </tr>
+                <% 
+                if (!listConsultations.isEmpty()) {
+                    for (Consultation c : listConsultations) { 
+                %>
+                    <tr id="consultation_<%= c.getId() %>">
+                        <td><%= c.getId() %></td>
+                        <td><%= c.getPatient().getNom() %> <%= c.getPatient().getPrenom() %></td>
+                        <td><%= c.getMedecin().getNom() %> <%= c.getMedecin().getPrenom() %></td>
+                        <td><%= c.getEtablissement().getLibelle() %></td>
+                        <td><%= sdf.format(c.getDateConsultation()) %></td>
+                        <td><button onclick="window.location.href = 'consultation?action=FICHE&id=<%= c.getId() %>'">Fiche</button></td>
+                    </tr>
                 <%  } // fin boucle for
                 } else { %>
-                <tr>
-                    <td colspan="11">
-                        <center>
-                            <span style="color: red;">Aucune consultation</span>
-                        </center>
-                    </td>
-                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <center>
+                                <span style="color: red;">Aucune consultation</span>
+                            </center>
+                        </td>
+                    </tr>
                 <% } %>
                 <tr>
                     <td colspan="11">

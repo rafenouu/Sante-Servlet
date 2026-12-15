@@ -1,10 +1,6 @@
-CREATE OR REPLACE DATABASE _sante ;
+DROP DATABASE IF EXISTS _sante;
+CREATE DATABASE _sante ;
 USE _sante;
-
-
-----------------------------
--------PARTIE 1-------------
-----------------------------
 
 -- Patients
 CREATE TABLE patients (
@@ -16,7 +12,7 @@ CREATE TABLE patients (
     genre ENUM('H', 'F') NOT NULL,
     contact INT DEFAULT NULL,
     cin BIGINT DEFAULT NULL,
-    adresse VARCHAR(20) DEFAULT NULL
+    adresse VARCHAR(250) DEFAULT NULL
 );
 
 -- Medecins
@@ -29,11 +25,13 @@ CREATE TABLE medecins (
     genre ENUM('H', 'F') NOT NULL
 );
 
+-- Specialites
 CREATE TABLE specialites (
     id INT AUTO_INCREMENT PRIMARY KEY,
     libelle VARCHAR(100) NOT NULL
 );
 
+--medecins_specialites
 CREATE TABLE medecins_specialites (
     id INT AUTO_INCREMENT PRIMARY KEY,
     medecin_id INT ,
@@ -45,9 +43,6 @@ ALTER TABLE medecins_specialites
 ADD CONSTRAINT fk_medecins_medecins_specialites FOREIGN KEY (medecin_id) REFERENCES medecins(id),
 ADD CONSTRAINT fk_specialites_medecins_specialites FOREIGN KEY (specialite_id) REFERENCES specialites(id);
 
-----------------------------
--------PARTIE 2-------------
-----------------------------
 
 -- Consultations
 CREATE TABLE consultations (
@@ -56,8 +51,8 @@ CREATE TABLE consultations (
     medecin_id INT NOT NULL,
     etablissement_id INT NOT NULL,
     dateConsultation DATE NOT NULL,
-    symptome VARCHAR(200) NOT NULL,
-    diagnostic VARCHAR(200) NOT NULL,
+    symptome TEXT NOT NULL,
+    diagnostic TEXT NOT NULL,
     temperature DECIMAL(5, 2) NOT NULL,
     poids DECIMAL(5, 2) NOT NULL,
     pulsation DECIMAL(5, 2) NOT NULL,

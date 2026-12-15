@@ -30,41 +30,33 @@
             </tr>
             <tr>
                 <td><b>Date</b></td>
-                <td><%= c.getDateConsultation() != null ? c.getDateConsultation() : "Non renseignée" %></td>
+                <td><%= c.getDateConsultation() %></td>
             </tr>
             <tr>
                 <td><b>Patient</b></td>
                 <td>
-                    <% if (c.getPatient() != null) { %>
                         <%= c.getPatient().getNom() %> <%= c.getPatient().getPrenom() %>
-                    <% } else { %>
-                        Non renseigné
-                    <% } %>
                 </td>
             </tr>
             <tr>
                 <td><b>Etablissement</b></td>
                 <td>
-                    <%= (c.getEtablissement() != null && c.getEtablissement().getLibelle() != null) ? c.getEtablissement().getLibelle() : "Non renseigné" %>
+                    <%= c.getEtablissement().getLibelle() %>
                 </td>
             </tr>
             <tr>
                 <td><b>Medecin</b></td>
                 <td>
-                    <% if (c.getMedecin() != null) { %>
                         <%= c.getMedecin().getNom() %> <%= c.getMedecin().getPrenom() %>
-                    <% } else { %>
-                        Non renseigné
-                    <% } %>
                 </td>
             </tr>
             <tr>
                 <td><b>Symptome</b></td>
-                <td><%= c.getSymptome() != null ? c.getSymptome() : "Non renseigné" %></td>
+                <td><%= c.getSymptome() %></td>
             </tr>
             <tr>
                 <td><b>Diagnostic</b></td>
-                <td><%= c.getDiagnostic() != null ? c.getDiagnostic() : "Non renseigné" %></td>
+                <td><%= c.getDiagnostic() %></td>
             </tr>
             <tr>
                 <td><b>Temperature</b></td>

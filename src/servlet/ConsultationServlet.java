@@ -60,9 +60,9 @@ public class ConsultationServlet extends HttpServlet {
                 try {
                     FiltreConsultation filtre = new FiltreConsultation();
 
-                    String patientId = request.getParameter("patientId");
-                    String medecinId = request.getParameter("medecinId");
-                    String etablissementId = request.getParameter("etablissementId");
+                    String patientId = request.getParameter("patient");
+                    String medecinId = request.getParameter("medecin");
+                    String etablissementId = request.getParameter("etablissement");
 
                     if (patientId != null && !patientId.isEmpty()) {
                         filtre.setPatientId(Integer.parseInt(patientId));

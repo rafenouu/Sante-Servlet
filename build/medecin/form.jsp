@@ -15,7 +15,6 @@
     </head> 
     <body>
         <h2>Formulaire Medecin</h2>
-
         <%
             if (exception != null){
             %>
@@ -25,7 +24,7 @@
         %>
 
         <form action="/Sante_App/medecin" method="post">
-            <table border="0">
+            <table border="1">
                 <tr>
                     <th>Nom</th>
                     <td><input type="text" name="nom" required /></td>

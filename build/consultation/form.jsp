@@ -2,23 +2,11 @@
 <%@page import="model.Medecin"%>
 <%@page import="model.EtablissementMedical"%>
 <%@page import="java.util.List"%>
-<%!
-    // Echappement HTML (evite le XSS et les valeurs qui cassent le HTML)
-    private static String h(String s) {
-        if (s == null) return "";
-        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
-    }
-%>
 <%
     List<EtablissementMedical> listEtablissements = (List<EtablissementMedical>) request.getAttribute("listEtablissements");
     List<Patient> listPatients = (List<Patient>) request.getAttribute("listPatients");
     List<Medecin> listMedecins = (List<Medecin>) request.getAttribute("listMedecins");
     Exception exception = (Exception) request.getAttribute("exception");
-
-    // En cas d'erreur a l'enregistrement, on re-affiche ce que la personne avait saisi
-    String selEtablissement = request.getParameter("etablissement");
-    String selPatient = request.getParameter("patient");
-    String selMedecin = request.getParameter("medecin");
 %>
 
 <!DOCTYPE html>
@@ -29,26 +17,26 @@
         <title>Formulaire Consultation</title>
     </head>
     <body>
-        <h2>Nouvelle consultation</h2>
+        <h2>Formulaire Consultation</h2>
 
         <%
             if (exception != null) {
         %>
-        <p class="error" style="color: red;"><%= h(exception.getMessage()) %></p>
+        <p class="error" style="color: red;"><%= exception.getMessage() %></p>
         <%
             }
             if (listEtablissements != null && listPatients != null && listMedecins != null) {
         %>
 
         <form action="<%= request.getContextPath() %>/consultation" method="post">
-            <table border="0">
+            <table border="1">
                 <tr>
                     <th>Etablissement</th>
                     <td>
-                        <select name="etablissement" required>
-                            <option value="" disabled <%= selEtablissement == null || selEtablissement.isEmpty() ? "selected" : "" %>>-- Choisir --</option>
+                        <select style="width: 200px;" name="etablissement" required>
+                            <option value="">-- Choisir --</option>
                             <% for (EtablissementMedical e : listEtablissements) { %>
-                            <option value="<%= e.getId() %>" <%= String.valueOf(e.getId()).equals(selEtablissement) ? "selected" : "" %>><%= h(e.getLibelle()) %></option>
+                            <option value="<%= e.getId() %>"><%= e.getLibelle() %></option>
                             <% } %>
                         </select>
                     </td>
@@ -56,10 +44,10 @@
                 <tr>
                     <th>Patient</th>
                     <td>
-                        <select name="patient" required>
-                            <option value="" disabled <%= selPatient == null || selPatient.isEmpty() ? "selected" : "" %>>-- Choisir --</option>
+                        <select style="width: 200px;" name="patient" required>
+                            <option value="">-- Choisir --</option>
                             <% for (Patient p : listPatients) { %>
-                            <option value="<%= p.getId() %>" <%= String.valueOf(p.getId()).equals(selPatient) ? "selected" : "" %>><%= h(p.getNom()) %> <%= h(p.getPrenom()) %></option>
+                            <option value="<%= p.getId() %>"><%= p.getNom() %> <%= p.getPrenom() %></option>
                             <% } %>
                         </select>
                     </td>
@@ -67,51 +55,49 @@
                 <tr>
                     <th>Medecin</th>
                     <td>
-                        <select name="medecin" required>
-                            <option value="" disabled <%= selMedecin == null || selMedecin.isEmpty() ? "selected" : "" %>>-- Choisir --</option>
+                        <select style="width: 200px;" name="medecin" required>
+                            <option value="">-- Choisir --</option>
                             <% for (Medecin m : listMedecins) { %>
-                            <option value="<%= m.getId() %>" <%= String.valueOf(m.getId()).equals(selMedecin) ? "selected" : "" %>><%= h(m.getNom()) %> <%= h(m.getPrenom()) %></option>
+                            <option value="<%= m.getId() %>"><%= m.getNom() %> <%= m.getPrenom() %></option>
                             <% } %>
                         </select>
                     </td>
                 </tr>
                 <tr>
                     <th>Date de consultation</th>
-                    <td><input type="date" name="dateConsultation" value="<%= h(request.getParameter("dateConsultation")) %>" required /></td>
+                    <td><input type="date" style="width: 200px;" name="dateConsultation" required /></td>
                 </tr>
                 <tr>
                     <th>Symptome</th>
-                    <td><input type="text" name="symptome" maxlength="200" value="<%= h(request.getParameter("symptome")) %>" required /></td>
+                    <td><input type="text" style="width: 200px;" name="symptome" required /></td>
                 </tr>
                 <tr>
                     <th>Diagnostic</th>
-                    <td><input type="text" name="diagnostic" maxlength="200" value="<%= h(request.getParameter("diagnostic")) %>" required /></td>
+                    <td><input type="text" style="width: 200px;" name="diagnostic" required /></td>
                 </tr>
                 <tr>
                     <th>Temperature (&deg;C)</th>
-                    <td><input type="number" name="temperature" step="0.01" min="0" max="999.99" value="<%= h(request.getParameter("temperature")) %>" required /></td>
+                    <td><input type="number" style="width: 200px;" name="temperature" step="0.1" required /></td>
                 </tr>
                 <tr>
                     <th>Poids (kg)</th>
-                    <td><input type="number" name="poids" step="0.01" min="0" max="999.99" value="<%= h(request.getParameter("poids")) %>" required /></td>
+                    <td><input type="number" style="width: 200px;" name="poids" step="0.1" min="0" required /></td>
                 </tr>
                 <tr>
                     <th>Pulsation (bpm)</th>
-                    <td><input type="number" name="pulsation" step="0.01" min="0" max="999.99" value="<%= h(request.getParameter("pulsation")) %>" required /></td>
+                    <td><input type="number" style="width: 200px;" name="pulsation" step="0.1" min="0" required /></td>
                 </tr>
                 <tr>
                     <th>Pression systolique</th>
-                    <td><input type="number" name="pressionSystolique" step="0.01" min="0" max="999.99" value="<%= h(request.getParameter("pressionSystolique")) %>" required /></td>
+                    <td><input type="number" style="width: 200px;" name="pressionSystolique" step="0.1" min="0" required /></td>
                 </tr>
                 <tr>
                     <th>Pression diastolique</th>
-                    <td><input type="number" name="pressionDiastolique" step="0.01" min="0" max="999.99" value="<%= h(request.getParameter("pressionDiastolique")) %>" required /></td>
+                    <td><input type="number" style="width: 200px;" name="pressionDiastolique" step="0.1" min="0" required /></td>
                 </tr>
                 <tr>
-                    <th></th>
-                    <td>
+                    <td colspan="2" style="text-align: center;">
                         <button type="submit">Enregistrer</button>
-                        <a href="<%= request.getContextPath() %>/consultation">Annuler</a>
                     </td>
                 </tr>
             </table>
