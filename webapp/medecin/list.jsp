@@ -18,10 +18,11 @@
     </head>
     <body>
         <%
+		// S'IL Y A UNE EXCEPTION
         if (exception != null) {
         %>
-            <p style="color: red;"><%= exception.getMessage() %></p>
-            <a href="/Sante_App/medecin"></a>
+            <p style="color: red;"><%= exception.getMessage() %></p><br />
+            <button onclick="window.location.href='<%= request.getContextPath() %>/medecin'">Reesayer</button>
         <%
         }
         if (listMedecins != null && listSpecialites != null) {

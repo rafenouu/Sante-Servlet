@@ -12,18 +12,19 @@
     <title>Fiche Consultation</title>
 </head>
 <body>
-    <h2>Fiche de la consultation</h2>
-
-    <% if (exception != null) { %>
-        <p style="color:red;">Erreur : <%= exception.getMessage() %></p>
-    <% } %>
-
-    <% if (c != null && c.getId() > 0) { %>
-        <table border="1" cellpadding="6" cellspacing="0">
-            <tr>
-                <th>Champ</th>
-                <th>Valeur</th>
-            </tr>
+    <%
+    // S'IL Y A UNE EXCEPTION 
+    if (exception != null) {
+    %>
+        <p style="color: red;"><%= exception.getMessage() %></p><br />
+        <button onclick="window.location.href='<%= request.getContextPath() %>/consultation'">List des consultations</button>
+    <%
+    }
+    // LA FICHE
+    if (c != null && c.getId() != 0) { 
+    %>
+        <h2>Fiche de la consultation numero <%= c.getId() %></h2>
+        <table border="1">
             <tr>
                 <td><b>ID</b></td>
                 <td><%= c.getId() %></td>
@@ -35,7 +36,7 @@
             <tr>
                 <td><b>Patient</b></td>
                 <td>
-                        <%= c.getPatient().getNom() %> <%= c.getPatient().getPrenom() %>
+                    <%= c.getPatient().getNom() %> <%= c.getPatient().getPrenom() %>
                 </td>
             </tr>
             <tr>
@@ -75,10 +76,12 @@
                 <td><%= c.getPressionSystolique() %> / <%= c.getPressionDiastolique() %></td>
             </tr>
         </table>
-    <% } else { %>
-        <p>Aucune consultation trouvee.</p>
-    <% } %>
-
-    <br>
-</body>
+    <% 
+    } else {
+    %>
+        <p>Aucune Consultation<p>
+    <%
+    }
+    %>
+    </body>
 </html>

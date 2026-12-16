@@ -1,7 +1,7 @@
 <%@page import="model.Patient"%>
 <%
     Patient p = (Patient) request.getAttribute("patient");
-    String exception = (Exception) request.getAttribute("exception");
+    Exception exception = (Exception) request.getAttribute("exception");
 %>
 
 <!DOCTYPE html>
@@ -12,12 +12,12 @@
         <title>Fiche Patient</title>
     </head>
     <body>
-
         <%
-        // SI IL Y A UNE ERREUR
+		// S'IL Y A UNE EXCEPTION
         if (exception != null) {
         %>
-            <p style="color:red;"><%= exception %></p>
+            <p style="color: red;"><%= exception.getMessage() %></p><br />
+            <button onclick="window.location.href='<%= request.getContextPath() %>/patient'">Liste des patients</button>
         <%
         }
         // SI LE PATIENT EXISTE
@@ -33,13 +33,8 @@
             <p><b>Contact : </b><%= p.getContact() != null ? p.getContact() : "Non renseigne" %></p>
             <p><b>Adresse : </b><%= p.getAdresse() != null ? p.getAdresse() : "Non renseigne" %></p>
 
-            <button onclick="listerConsultations(<%= p.getId() %>)">Lister Consultation</button>
+            <button onclick="listerConsultations(<%= p.getId() %>)">Lister ses consultation</button>
         <% 
-        // SI LE PATIENT N'EXISTE PAS
-        } else { 
-        %>
-            <p>Aucun patient trouve.</p>
-        <%
         }
         %>
 

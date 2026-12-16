@@ -14,12 +14,12 @@
 		<title>Formulaire Medecin</title>
 	</head> 
 	<body>
-
-		<%
+<%
 		// S'IL Y A UNE EXCEPTION
-		if (exception != null){
-			%>
-			<span style="color : red;"><%= exception.getMessage()%></span>
+        if (exception != null) {
+        %>
+            <p style="color: red;"><%= exception.getMessage() %></p><br />
+            <button onclick="window.location.href='<%= request.getContextPath() %>/medecin'">Liste des medecins</button>
 		<%
 		}
 		%>

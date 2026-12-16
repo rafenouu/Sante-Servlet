@@ -3,8 +3,8 @@
 <%@page import="java.text.SimpleDateFormat"%>
 
 <%
-    List<Patient> patientsList = (List<Patient>) request.getAttribute("patientsList");
-    String exception = (Exception) request.getAttribute("exception");
+    List<Patient> listPatients = (List<Patient>) request.getAttribute("listPatients");
+    Exception exception = (Exception) request.getAttribute("exception");
 %>
 
 <!DOCTYPE html>
@@ -15,14 +15,15 @@
         <title>Liste medecin</title>
     </head>
     <body>
-        <% 
-        // --------------------------------------
-        if (exception != null) { 
+        <%
+		// S'IL Y A UNE EXCEPTION
+        if (exception != null) {
         %>
-            <p style="color: red;"><%= exception %></p> 
+            <p style="color: red;"><%= exception.getMessage() %></p><br />
+            <button onclick="window.location.href='<%= request.getContextPath() %>/patient'">Reesayer</button>
         <% 
         // --------------------------------------
-        } else if (patientsList != null) {
+        } else if (listPatients != null) {
         %>
             <h2>Liste des patients</h2>
             <table border="1">
@@ -38,8 +39,8 @@
                 <tbody  id="tbody">
                 <%
                 // --------------------------------------
-                if(!patientsList.isEmpty()) {
-                    for (Patient p : patientsList) { 
+                if(!listPatients.isEmpty()) {
+                    for (Patient p : listPatients) { 
                 %>
                     <tr id="patient_<%= p.getId() %>">
                         <td><%= p.getId() %></td>
