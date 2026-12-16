@@ -1,0 +1,313 @@
+{
+    "database": "_sante",
+    "specialites": [
+        {
+            "id": 1,
+            "libelle": "Cardiologie"
+        },
+        {
+            "id": 2,
+            "libelle": "Pédiatrie"
+        },
+        {
+            "id": 3,
+            "libelle": "Dermatologie"
+        },
+        {
+            "id": 4,
+            "libelle": "Médecine générale"
+        }
+    ],
+    "medecins": [
+        {
+            "id": 1,
+            "nom": "Rakoto",
+            "prenom": "Jean",
+            "dateNaissance": "1978-05-14",
+            "lieuNaissance": "Antananarivo",
+            "genre": "H"
+        },
+        {
+            "id": 2,
+            "nom": "Randria",
+            "prenom": "Nadia",
+            "dateNaissance": "1985-11-22",
+            "lieuNaissance": "Toamasina",
+            "genre": "F"
+        },
+        {
+            "id": 3,
+            "nom": "Rabe",
+            "prenom": "Marc",
+            "dateNaissance": "1972-03-09",
+            "lieuNaissance": "Fianarantsoa",
+            "genre": "H"
+        },
+        {
+            "id": 4,
+            "nom": "Rasoa",
+            "prenom": "Claire",
+            "dateNaissance": "1990-08-30",
+            "lieuNaissance": "Mahajanga",
+            "genre": "F"
+        },
+        {
+            "id": 5,
+            "nom": "Rajaonarison",
+            "prenom": "Paul",
+            "dateNaissance": "1981-01-19",
+            "lieuNaissance": "Antananarivo",
+            "genre": "H"
+        },
+        {
+            "id": 6,
+            "nom": "Andrianina",
+            "prenom": "Voahirana",
+            "dateNaissance": "1989-06-12",
+            "lieuNaissance": "Mahajanga",
+            "genre": "F"
+        },
+        {
+            "id": 7,
+            "nom": "Raharison",
+            "prenom": "Faly",
+            "dateNaissance": "1975-10-03",
+            "lieuNaissance": "Toamasina",
+            "genre": "H"
+        }
+    ],
+    "medecins_specialites": [
+        {
+            "id": 1,
+            "medecin_id": 1,
+            "specialite_id": 1
+        },
+        {
+            "id": 2,
+            "medecin_id": 1,
+            "specialite_id": 4
+        },
+        {
+            "id": 3,
+            "medecin_id": 2,
+            "specialite_id": 2
+        },
+        {
+            "id": 4,
+            "medecin_id": 3,
+            "specialite_id": 3
+        },
+        {
+            "id": 5,
+            "medecin_id": 4,
+            "specialite_id": 4
+        },
+        {
+            "id": 6,
+            "medecin_id": 5,
+            "specialite_id": 1
+        },
+        {
+            "id": 7,
+            "medecin_id": 6,
+            "specialite_id": 2
+        },
+        {
+            "id": 8,
+            "medecin_id": 7,
+            "specialite_id": 4
+        }
+    ],
+    "patients": [
+        {
+            "id": 1,
+            "nom": "Andria",
+            "prenom": "Hery",
+            "dateNaissance": "1995-02-18",
+            "lieuNaissance": "Antananarivo",
+            "genre": "H",
+            "contact": 341234567,
+            "cin": 101234567890,
+            "adresse": "Analakely"
+        },
+        {
+            "id": 2,
+            "nom": "Rasoamanarivo",
+            "prenom": "Soa",
+            "dateNaissance": "2001-07-04",
+            "lieuNaissance": "Antsirabe",
+            "genre": "F",
+            "contact": 329876543,
+            "cin": 102987654321,
+            "adresse": "Ivandry"
+        },
+        {
+            "id": 3,
+            "nom": "Ratsimba",
+            "prenom": "Tiana",
+            "dateNaissance": "1988-12-11",
+            "lieuNaissance": "Toliara",
+            "genre": "H",
+            "contact": null,
+            "cin": null,
+            "adresse": "Behoririka"
+        },
+        {
+            "id": 4,
+            "nom": "Razafy",
+            "prenom": "Miora",
+            "dateNaissance": "2018-04-25",
+            "lieuNaissance": "Antananarivo",
+            "genre": "F",
+            "contact": 334567890,
+            "cin": null,
+            "adresse": "Ambohimanarina"
+        },
+        {
+            "id": 5,
+            "nom": "Randrianarisoa",
+            "prenom": "Lova",
+            "dateNaissance": "1992-09-27",
+            "lieuNaissance": "Fianarantsoa",
+            "genre": "F",
+            "contact": 347654321,
+            "cin": 105432198765,
+            "adresse": "Isotry"
+        },
+        {
+            "id": 6,
+            "nom": "Ramanantsoa",
+            "prenom": "Koto",
+            "dateNaissance": "1984-03-15",
+            "lieuNaissance": "Antananarivo",
+            "genre": "H",
+            "contact": 321122334,
+            "cin": 101112233445,
+            "adresse": "Ankorondrano"
+        },
+        {
+            "id": 7,
+            "nom": "Razafindrabe",
+            "prenom": "Mirana",
+            "dateNaissance": "2004-12-02",
+            "lieuNaissance": "Antsirabe",
+            "genre": "F",
+            "contact": null,
+            "cin": null,
+            "adresse": "67 Hectares"
+        },
+        {
+            "id": 8,
+            "nom": "Raveloson",
+            "prenom": "Toky",
+            "dateNaissance": "2021-05-18",
+            "lieuNaissance": "Mahajanga",
+            "genre": "H",
+            "contact": 339988776,
+            "cin": null,
+            "adresse": "Ambohijatovo"
+        }
+    ],
+    "etablissements_medicaux": [
+        {
+            "id": 1,
+            "libelle": "Hôpital Régional de Référence"
+        },
+        {
+            "id": 2,
+            "libelle": "Polyclinique du Centre"
+        },
+        {
+            "id": 3,
+            "libelle": "Cabinet Médical pluridisciplinaire"
+        },
+        {
+            "id": 4,
+            "libelle": "Centre de Diagnostic et d'Imagerie"
+        },
+        {
+            "id": 5,
+            "libelle": "Clinique Chirurgicale Nord"
+        },
+        {
+            "id": 6,
+            "libelle": "Dispensaire Communautaire"
+        },
+        {
+            "id": 7,
+            "libelle": "Centre de Soins Ambulatoires"
+        }
+    ],
+    "consultations": [
+        {
+            "id": 1,
+            "patient_id": 5,
+            "medecin_id": 1,
+            "etablissement_id": 1,
+            "dateConsultation": "2026-11-10",
+            "symptome": "Palpitations et essoufflement",
+            "diagnostic": "Hypertension artérielle légère",
+            "temperature": 36.8,
+            "poids": 62.5,
+            "pulsation": 88.0,
+            "pressionSystolique": 142.0,
+            "pressionDiastolique": 90.0
+        },
+        {
+            "id": 2,
+            "patient_id": 6,
+            "medecin_id": 7,
+            "etablissement_id": 2,
+            "dateConsultation": "2026-11-18",
+            "symptome": "Fièvre modérée et toux sèche",
+            "diagnostic": "Bronchite aiguë",
+            "temperature": 38.4,
+            "poids": 74.0,
+            "pulsation": 94.0,
+            "pressionSystolique": 125.0,
+            "pressionDiastolique": 80.0
+        },
+        {
+            "id": 3,
+            "patient_id": 7,
+            "medecin_id": 3,
+            "etablissement_id": 3,
+            "dateConsultation": "2026-12-01",
+            "symptome": "Éruption cutanée et démangeaisons",
+            "diagnostic": "Dermatite de contact",
+            "temperature": 36.7,
+            "poids": 54.2,
+            "pulsation": 76.0,
+            "pressionSystolique": 112.0,
+            "pressionDiastolique": 72.0
+        },
+        {
+            "id": 4,
+            "patient_id": 8,
+            "medecin_id": 6,
+            "etablissement_id": 6,
+            "dateConsultation": "2026-12-08",
+            "symptome": "Otalgie et irritabilité",
+            "diagnostic": "Otite moyenne aiguë",
+            "temperature": 38.1,
+            "poids": 12.4,
+            "pulsation": 106.0,
+            "pressionSystolique": 98.0,
+            "pressionDiastolique": 62.0
+        },
+        {
+            "id": 5,
+            "patient_id": 1,
+            "medecin_id": 1,
+            "etablissement_id": 4,
+            "dateConsultation": "2026-12-12",
+            "symptome": "Douleur thoracique intermittente",
+            "diagnostic": "Suivi cardiologique normal",
+            "temperature": 36.6,
+            "poids": 70.0,
+            "pulsation": 72.0,
+            "pressionSystolique": 120.0,
+            "pressionDiastolique": 78.0
+        }
+    ]
+}

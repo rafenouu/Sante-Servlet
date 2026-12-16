@@ -65,13 +65,8 @@
           </td>
         </tr>
       </table>
-      <button
-        onclick="
-          window.location.href = '<%= request.getContextPath()%> /patient'
-        "
-      >
-        - Liste des patients</button
-      ><br /><br />
+      <button onclick="window.location.href = '<%= request.getContextPath()%> /patient'">- Liste des patients</button>
+      <br /><br />
       <input type="hidden" name="action" value="A" />
     </form>
   </body>
