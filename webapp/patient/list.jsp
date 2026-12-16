@@ -4,7 +4,7 @@
 
 <%
     List<Patient> patientsList = (List<Patient>) request.getAttribute("patientsList");
-    String error = (String) request.getAttribute("error");
+    String exception = (Exception) request.getAttribute("exception");
 %>
 
 <!DOCTYPE html>
@@ -17,9 +17,9 @@
     <body>
         <% 
         // --------------------------------------
-        if (error != null) { 
+        if (exception != null) { 
         %>
-            <p class="error" style="color: red;"><%= error %></p> 
+            <p style="color: red;"><%= exception %></p> 
         <% 
         // --------------------------------------
         } else if (patientsList != null) {

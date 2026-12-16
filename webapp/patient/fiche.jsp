@@ -1,7 +1,7 @@
 <%@page import="model.Patient"%>
 <%
     Patient p = (Patient) request.getAttribute("patient");
-    String error = (String) request.getAttribute("error");
+    String exception = (Exception) request.getAttribute("exception");
 %>
 
 <!DOCTYPE html>
@@ -15,9 +15,9 @@
 
         <%
         // SI IL Y A UNE ERREUR
-        if (error != null) {
+        if (exception != null) {
         %>
-            <p style="color:red;"><%= error %></p>
+            <p style="color:red;"><%= exception %></p>
         <%
         }
         // SI LE PATIENT EXISTE
@@ -59,6 +59,7 @@
                         return;
                     }
 
+                    <%-- SI IL N'Y A PAS D'ERREUR --%>
                     const list = JSON.parse(text);
                     zone.innerHTML = "";
                     const titre = document.createElement("h2");
@@ -70,6 +71,8 @@
                         zone.appendChild(vide);
                         return;
                     }
+
+                    <%-- CREATION DE LA LISTE DE CONSULTATIONS --%>
                     const table = document.createElement("table");
                     table.border = "1";
                     const head =

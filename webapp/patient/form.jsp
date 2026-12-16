@@ -6,6 +6,7 @@
     <title>Formulaire patient</title>
   </head>
   <body>
+  
     <h2>Formulaire patient</h2>
 
     <form action="/Sante_App/patient" method="post">
@@ -65,7 +66,7 @@
           </td>
         </tr>
       </table>
-      <button onclick="window.location.href = '<%= request.getContextPath()%> /patient'">- Liste des patients</button>
+      <button onclick="window.location.href = '<%= request.getContextPath()%>/patient'">- Liste des patients</button>
       <br /><br />
       <input type="hidden" name="action" value="A" />
     </form>
