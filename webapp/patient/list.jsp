@@ -15,43 +15,63 @@
         <title>Liste medecin</title>
     </head>
     <body>
-        <% if (error != null) { %>
-            <p class="error" style="color: red;"><%= error %></p>
-            
-            <% } else if (patientsList != null) {%>
-                <h2>Liste des patients</h2>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nom</th>
-                    <th>Prenom</th>
-                    <TH></TH>
-                    <TH></TH>
-                </tr>
-            </thead>
-            <tbody  id="tbody">
-                <%if(!patientsList.isEmpty()) {
-                for (Patient p : patientsList) { %>
-                <tr id="patient_<%= p.getId() %>">
-                    <td><%= p.getId() %></td>
-                    <td><%= p.getNom() %></td>
-                    <td><%= p.getPrenom() %></td>
-                    <td><button onclick="removeLine(<%= p.getId() %>)">Remove</button></td>
-                    <td><button onclick="window.location.href='/Sante_App/patient?action=F&id=<%= p.getId()%>'">Fiche</button></td>
-                </tr>
+        <% 
+        // --------------------------------------
+        if (error != null) { 
+        %>
+            <p class="error" style="color: red;"><%= error %></p> 
+        <% 
+        // --------------------------------------
+        } else if (patientsList != null) {
+        %>
+            <h2>Liste des patients</h2>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prenom</th>
+                        <TH></TH>
+                        <TH></TH>
+                    </tr>
+                </thead>
+                <tbody  id="tbody">
+                <%
+                // --------------------------------------
+                if(!patientsList.isEmpty()) {
+                    for (Patient p : patientsList) { 
+                %>
+                    <tr id="patient_<%= p.getId() %>">
+                        <td><%= p.getId() %></td>
+                        <td><%= p.getNom() %></td>
+                        <td><%= p.getPrenom() %></td>
+                        <td><button onclick="removeLine(<%= p.getId() %>)">Remove</button></td>
+                        <td><button onclick="window.location.href='/Sante_App/patient?action=F&id=<%= p.getId()%>'">Fiche</button></td>
+                    </tr>
+                <% 
+                // ---------------------------------------
+                    }
+                    if(request.getAttribute("removeError")!= null) {
+                %>
+                    <p style="color: red;"><%=request.getAttribute("removeError")%></p>
+                <%
+                    }
+                // --------------------------------------
+                
+                } else { 
+                %>
+                    <tr>
+                        <td colspan="9">
+                            <center>
+                                <span style="color: red;">Aucun patient enregistre</span>
+                            </center>
+                        </td>
+                    </tr>
+                <% 
+                } 
+                // --------------------------------------
 
-                <% }if(request.getAttribute("removeError")!= null){%>
-                <p style="color: red;"><%=request.getAttribute("removeError")%></p>
-                <% }} else { %>
-                <tr>
-                    <td colspan="9">
-                        <center>
-                            <span style="color: red;">Aucun patient enregistre</span>
-                        </center>
-                    </td>
-                </tr>
-                <% } %>
+                %>
                 <tr>
                     <td colspan="9">
                         <center>
@@ -61,7 +81,11 @@
                 </tr>
             </tbody>
         </table>
-        <% } %>
+        <% 
+        } 
+        // --------------------------------------
+
+        %>
 
         <!-- Script -->
         <script>
