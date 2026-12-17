@@ -92,9 +92,7 @@ public class ConsultationServlet extends HttpServlet {
                 try {
                     Patient patient = new Patient();
                     patient.setId(Integer.parseInt(request.getParameter("id")));
-                    FiltreConsultation filtre = new FiltreConsultation();
-                    filtre.setPatientId(patient.getId());
-                    patient.setListConsultations(Consultation.findWithFilter(filtre));
+                    Consultation.findByPatient(patient);
 
                     Gson gson = new Gson();
                     response.setContentType("application/json");
@@ -109,9 +107,7 @@ public class ConsultationServlet extends HttpServlet {
                 try {
                     Medecin medecin = new Medecin();
                     medecin.setId(Integer.parseInt(request.getParameter("id")));
-                    FiltreConsultation filtre = new FiltreConsultation();
-                    filtre.setMedecinId(medecin.getId());
-                    medecin.setListConsultations(Consultation.findWithFilter(filtre));
+                    Consultation.findByMedecin(medecin);
 
                     Gson gson = new Gson();
                     response.setContentType("application/json");

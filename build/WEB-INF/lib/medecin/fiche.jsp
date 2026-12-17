@@ -29,8 +29,27 @@
             <p><b>Prenom : </b><%= m.getPrenom() %></p>
             <p><b>Date de Naissance : </b><%= m.getDateNaissance() %></p>
             <p><b>Lieu de Naissance : </b><%= m.getLieuNaissance() %></p>
+            <p><b>Specialites : </b>
+                <%
+                if(m.getListSpecialites()!=null) {
+                    if (!m.getListSpecialites().isEmpty()) {
+                        // BOUCLE SPECIALITE DU MEDECIN
+                        for (int i = 0; i < m.getListSpecialites().size(); i++) {
+                            out.print(m.getListSpecialites().get(i).getLibelle());
+                            if (i < m.getListSpecialites().size() - 1) {
+                                out.print(", ");
+                            }
+                        }
+                    }else{
+                    %>
+                    <span style="color: red;">Aucune Specialite</span>
+                    <%
+                    }
+                }
+                %>
+            </p>
 
-            <button onclick="listerConsultations(<%= p.getId() %>)">Lister ses consultation</button>
+            <button onclick="listerConsultations(<%= m.getId() %>)">Lister ses consultation</button>
         <% 
         }
         %>
@@ -69,30 +88,32 @@
                     table.border = "1";
                     const head =
                         "<tr>" +
-                            "<th>Date</th>" +
+                            "<th>Id</th>" +
                             "<th>Etablissement</th>" +
-                            "<th>Medecin</th>" +
+                            "<th>Patient</th>" +
                             "<th>Symptome</th>" +
                             "<th>Diagnostic</th>" +
                             "<th>Temperature</th>" +
                             "<th>Poids</th>" +
                             "<th>Pulsation</th>" +
                             "<th>Pression (sys/dia)</th>" +
+                            "<th>Date</th>" +
                         "</tr>";
                     let lignes = "";
                     for (let i = 0; i < list.length; i++) {
                         const c = list[i];
                         lignes +=
                             "<tr>" +
-                                "<td>" + c.dateConsultation + "</td>" +
+                                "<td>" + c.id + "</td>" +
                                 "<td>" + c.etablissement.libelle + "</td>" +
-                                "<td>" + c.medecin.nom + " " + c.medecin.prenom + "</td>" +
+                                "<td>" + c.patient.nom + " " + c.patient.prenom + "</td>" +
                                 "<td>" + c.symptome + "</td>" +
                                 "<td>" + c.diagnostic + "</td>" +
                                 "<td>" + c.temperature + "</td>" +
                                 "<td>" + c.poids + "</td>" +
                                 "<td>" + c.pulsation + "</td>" +
                                 "<td>" + c.pressionSystolique + " / " + c.pressionDiastolique + "</td>" +
+                                "<td>" + c.dateConsultation + "</td>" +
                             "</tr>";
                     }
                     table.innerHTML = head + lignes;

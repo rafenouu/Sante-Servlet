@@ -31,7 +31,7 @@
             <p><b>Lieu de Naissance : </b><%= p.getLieuNaissance() %></p>
             <p><b>CIN : </b><%= p.getCin() != null ? p.getCin() : "Non renseigne" %></p>
             <p><b>Contact : </b><%= p.getContact() != null ? p.getContact() : "Non renseigne" %></p>
-            <p><b>Adresse : </b><%= !p.getAdresse().trim().isEmpty() ? p.getAdresse() : "Non renseigne" %></p>
+            <p><b>Adresse : </b><%= p.getAdresse() != null ? p.getAdresse() : "Non renseigne"%></p>
 
             <button onclick="listerConsultations(<%= p.getId() %>)">Lister ses consultation</button>
         <% 
@@ -72,7 +72,7 @@
                     table.border = "1";
                     const head =
                         "<tr>" +
-                            "<th>Date</th>" +
+                            "<th>Id</th>" +
                             "<th>Etablissement</th>" +
                             "<th>Medecin</th>" +
                             "<th>Symptome</th>" +
@@ -81,13 +81,14 @@
                             "<th>Poids</th>" +
                             "<th>Pulsation</th>" +
                             "<th>Pression (sys/dia)</th>" +
+                            "<th>Date</th>" +
                         "</tr>";
                     let lignes = "";
                     for (let i = 0; i < list.length; i++) {
                         const c = list[i];
                         lignes +=
                             "<tr>" +
-                                "<td>" + c.dateConsultation + "</td>" +
+                                "<td>" + c.id + "</td>" +
                                 "<td>" + c.etablissement.libelle + "</td>" +
                                 "<td>" + c.medecin.nom + " " + c.medecin.prenom + "</td>" +
                                 "<td>" + c.symptome + "</td>" +
@@ -96,6 +97,7 @@
                                 "<td>" + c.poids + "</td>" +
                                 "<td>" + c.pulsation + "</td>" +
                                 "<td>" + c.pressionSystolique + " / " + c.pressionDiastolique + "</td>" +
+                                "<td>" + c.dateConsultation + "</td>" +
                             "</tr>";
                     }
                     table.innerHTML = head + lignes;

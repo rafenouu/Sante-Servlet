@@ -316,12 +316,23 @@ public class Consultation {
         }
     }
 
-    public void findByPatient(Patient patient) {
+    public static void findByPatient(Patient patient) {
         FiltreConsultation filtre = new FiltreConsultation();
         filtre.setPatientId(patient.getId());
         try {
             List<Consultation> consultations = findWithFilter(filtre);
             patient.setListConsultations(consultations);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void findByMedecin(Medecin medecin) {
+        FiltreConsultation filtre = new FiltreConsultation();
+        filtre.setPatientId(medecin.getId());
+        try {
+            List<Consultation> consultations = findWithFilter(filtre);
+            medecin.setListConsultations(consultations);
         } catch (Exception e) {
             e.printStackTrace();
         }
