@@ -136,7 +136,9 @@ public class Medecin {
                 setId(rs.getInt(1));
             }
 
-            saveAllSpecialite(conn);
+            for (Specialite specialite : listSpecialites) {
+                Specialite.saveMedecinSpecialite(this.getId(), specialite.getId(), conn);
+            }
 
             conn.commit();
         } catch (Exception e) {
@@ -310,37 +312,6 @@ public class Medecin {
                 }
             }
             System.out.println();
-        }
-    }
-
-    public void saveAllSpecialite(Connection c) throws Exception {
-        int idMedecin = getId();
-        String sql = "select medecin_id, specialite_id from medecins_specialites where medecin_id = ? and specialite_id = ?";
-
-        for (Specialite specialite : getListSpecialites()) {
-            int idSpecialite = specialite.getId();
-            PreparedStatement ps = null;
-            PreparedStatement psInsert = null;
-            ResultSet rs = null;
-            try {
-                ps = c.prepareStatement(sql);
-                ps.setInt(1, idMedecin);
-                ps.setInt(2, idSpecialite);
-
-                rs = ps.executeQuery();
-                if (!rs.next()) {
-                    String sqlInsert = "Insert into medecins_specialites (medecin_id, specialite_id) values ( ? , ? )";
-                    psInsert = c.prepareStatement(sqlInsert);
-                    psInsert.setInt(1, idMedecin);
-                    psInsert.setInt(2, idSpecialite);
-                    psInsert.execute();
-                }
-            } catch (Exception e) {
-                throw e;
-            } finally {
-                UtilDB.closePreparedStatement(psInsert);
-                UtilDB.closeAll(null, ps, rs);
-            }
         }
     }
 

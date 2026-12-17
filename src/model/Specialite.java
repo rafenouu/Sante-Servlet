@@ -107,6 +107,33 @@ public class Specialite {
         }
     }
 
+    public static void saveMedecinSpecialite(int idMedecin, int idSpecialite, Connection c) throws Exception {
+        String sql = "select medecin_id, specialite_id from medecins_specialites where medecin_id = ? and specialite_id = ?";
+
+        PreparedStatement ps = null;
+        PreparedStatement psInsert = null;
+        ResultSet rs = null;
+        try {
+            ps = c.prepareStatement(sql);
+            ps.setInt(1, idMedecin);
+            ps.setInt(2, idSpecialite);
+
+            rs = ps.executeQuery();
+            if (!rs.next()) {
+                String sqlInsert = "Insert into medecins_specialites (medecin_id, specialite_id) values ( ? , ? )";
+                psInsert = c.prepareStatement(sqlInsert);
+                psInsert.setInt(1, idMedecin);
+                psInsert.setInt(2, idSpecialite);
+                psInsert.execute();
+            }
+        } catch (Exception e) {
+            throw e;
+        } finally {
+            UtilDB.closePreparedStatement(psInsert);
+            UtilDB.closeAll(null, ps, rs);
+        }
+    }
+
     public void save() throws Exception {
         String sql = "INSERT INTO specialites (libelle) VALUES (?)";
 
