@@ -16,6 +16,7 @@ import model.Specialite;
 public class MedecinServlet extends HttpServlet {
 
     public final String LIST = "/medecin/list.jsp";
+    public final String FICHE = "/medecin/fiche.jsp";
     public final String FORM = "/medecin/form.jsp";
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -30,8 +31,22 @@ public class MedecinServlet extends HttpServlet {
                     dispatcher(request, response, FORM);
                 } catch (Exception e) {
                     request.setAttribute("exception", e);
-                    // dispatcher(request, response, FORM);
+                    dispatcher(request, response, FORM);
                     throw new ServletException(e);
+                }
+                
+                //AFFICHE LA FICHE DU MEDECIN
+            } else if (action.equals("FICHE")) {
+                int id = Integer.parseInt(request.getParameter("id"));
+                Medecin medecin = new Medecin();
+                try {
+                    medecin.setId(id);
+                    medecin.findById();
+                    request.setAttribute("medecin", medecin);
+                    dispatcher(request, response, FICHE);
+                } catch (Exception e) {
+                    request.setAttribute("exception", e);
+                    dispatcher(request, response, FICHE);
                 }
 
                 // AFFICHER LA LISTE DES MEDECINS AVEC FILTRE
@@ -41,7 +56,7 @@ public class MedecinServlet extends HttpServlet {
 
                 FiltreMedecin filtreMedecin = new FiltreMedecin();
                 if (nom != null && !nom.isEmpty()) {
-                        filtreMedecin.setNom(nom.trim());
+                    filtreMedecin.setNom(nom.trim());
                 }
                 if (strIdSpecialites != null) {
                     int[] idSpecialites = new int[strIdSpecialites.length];

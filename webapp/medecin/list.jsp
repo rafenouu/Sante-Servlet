@@ -43,9 +43,9 @@
                 <% 
                 } 
                 %>
-               <br /><br />
+                </label>
+                <br /><br />
                 <input type="submit" value="Filtrer" />
-                </select>
             </form>
             <hr>
 
@@ -90,9 +90,10 @@
                             }
                             %>
                             </td>
+                            <td><button onclick="window.location.href='<%= request.getContextPath() %>/medecin?action=FICHE&id=<%= m.getId() %>'">Fiche</button></td>
                         </tr>
                     <%
-                        } //FIN BOUCLE MEDECIN
+                    } //FIN BOUCLE MEDECIN
                     
                     // S'IL N'Y A PAS DE MEDECIN
                     } else {
@@ -108,7 +109,7 @@
 
                     <%-- BOUTON AJOUTER MEDECIN  --%>
                     <tr>
-                        <td colspan="4" style="text-align: center;">
+                        <td colspan="5" style="text-align: center;">
                             <button type="button" style="width: 300px;" onclick="window.location.href='<%= request.getContextPath() %>/medecin?action=S'">
                                 + Nouveau Medecin
                             </button>

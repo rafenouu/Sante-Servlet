@@ -103,6 +103,23 @@ public class ConsultationServlet extends HttpServlet {
                     response.setStatus(500);
                     response.getWriter().print(e.getMessage());
                 }
+                // LISTE DES CONSULTATIONS D'UN MEDECIN (DANS LA FICHE DU MEDECIN)
+
+            } else if (action.equals("CM")) {
+                try {
+                    Medecin medecin = new Medecin();
+                    medecin.setId(Integer.parseInt(request.getParameter("id")));
+                    FiltreConsultation filtre = new FiltreConsultation();
+                    filtre.setMedecinId(medecin.getId());
+                    medecin.setListConsultations(Consultation.findWithFilter(filtre));
+
+                    Gson gson = new Gson();
+                    response.setContentType("application/json");
+                    response.getWriter().print(gson.toJson(medecin.getListConsultations()));
+                } catch (Exception e) {
+                    response.setStatus(500);
+                    response.getWriter().print(e.getMessage());
+                }
             }
 
             // LISTE DES CONSULTATIONS SANS FILTRE

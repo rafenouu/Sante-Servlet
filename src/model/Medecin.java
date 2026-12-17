@@ -19,6 +19,7 @@ public class Medecin {
     private String lieuNaissance;
     private String genre;
     private List<Specialite> listSpecialites;
+    private List<Consultation> listConsultations;
 
     // Constructeur
 
@@ -337,6 +338,14 @@ public class Medecin {
         }
 
         return listSpecialites;
+    }
+
+    public List<Consultation> getListConsultations() {
+        return listConsultations;
+    }
+
+    public void setListConsultations(List<Consultation> listConsultations) {
+        this.listConsultations = listConsultations;
     }
 
 }
