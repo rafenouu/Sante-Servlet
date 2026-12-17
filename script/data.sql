@@ -25,7 +25,7 @@ INSERT INTO medecins_specialites (medecin_id, specialite_id) VALUES
 
 -- 4. Patients
 INSERT INTO patients (nom, prenom, dateNaissance, lieuNaissance, genre, contact, cin, adresse) VALUES
-('Aina', 'Fiarovana', '2008-02-16', 'Antsirabe', 'F'),
+('Aina', 'Fiarovana', '2008-02-16', 'Antsirabe', 'F', NULL, NULL, NULL),
 ('Andria', 'Hery', '1995-02-18', 'Antananarivo', 'H', 341234567, 101234567890, 'Analakely'),
 ('Rasoamanarivo', 'Soa', '2001-07-04', 'Antsirabe', 'F', 329876543, 102987654321, 'Ivandry'),
 ('Ratsimba', 'Tiana', '1988-12-11', 'Toliara', 'H', NULL, NULL, 'Behoririka'),
@@ -34,7 +34,7 @@ INSERT INTO patients (nom, prenom, dateNaissance, lieuNaissance, genre, contact,
 ('Rajaonarivelo', 'Mamy', '1992-06-30', 'Mahajanga', 'H', NULL, NULL, 'Ankadifotsy'),
 ('Rasoarimalala', 'Noro', '2005-11-20', 'Toamasina', 'F', 331234567, 104567890123, 'Andavamamba'),
 ('Raveloson', 'Faly', '2015-03-05', 'Antananarivo', 'H', 330987654, NULL, 'Ankadindramamy'),
-('Randrianarisoa', 'Lova', '1992-09-27', 'Fianarantsoa', 'F', 347654321, 105432198765, ' Isotry'),
+('Randrianarisoa', 'Lova', '1992-09-27', 'Fianarantsoa', 'F', 347654321, 105432198765, 'Isotry'),
 ('Ramanantsoa', 'Koto', '1984-03-15', 'Antananarivo', 'H', 321122334, 101112233445, 'Ankorondrano'),
 ('Razafindrabe', 'Mirana', '2004-12-02', 'Antsirabe', 'F', NULL, NULL, '67 Hectares'),
 ('Raveloson', 'Toky', '2021-05-18', 'Mahajanga', 'H', 339988776, NULL, 'Ambohijatovo');
