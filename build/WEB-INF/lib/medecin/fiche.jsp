@@ -53,7 +53,7 @@
         <% 
         }
         %>
-
+        <%-- LISTE DES CONSULTATIONS FAIT PAR LE MEDECIN --%>
         <div id="consultations"></div>
         <script>
             async function listerConsultations(id) {
