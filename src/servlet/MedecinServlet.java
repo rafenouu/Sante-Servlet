@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,40 +15,33 @@ import model.Specialite;
 
 public class MedecinServlet extends HttpServlet {
 
+    public final String LIST = "/medecin/list.jsp";
+    public final String FORM = "/medecin/form.jsp";
+
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        /*
-         * Action
-         * S : show formulaire
-         * F : Filre
-         */
-
         String action = request.getParameter("action");
 
-        if (action != null) { // misy action
-
-            // show form
+        if (action != null) {
+            // AFFICHER LE FORMULAIRE DE MEDECIN
             if (action.equals("S")) {
                 try {
-                    List<Specialite> listSpecialites = Specialite.findAll();
-                    request.setAttribute("listSpecialites", listSpecialites);
-                    request.getRequestDispatcher("medecin/form.jsp").forward(request, response);
+                    setAttributeListSpecialites(request);
+                    dispatcher(request, response, FORM);
                 } catch (Exception e) {
-                    request.setAttribute("error", e.getMessage());
-                    request.getRequestDispatcher("medecin/form.jsp").forward(request, response);
-                    e.printStackTrace();
+                    request.setAttribute("exception", e);
+                    // dispatcher(request, response, FORM);
                     throw new ServletException(e);
                 }
 
-                // Filtre
+                // AFFICHER LA LISTE DES MEDECINS AVEC FILTRE
             } else if (action.equals("F")) {
                 String nom = request.getParameter("nom");
                 String[] strIdSpecialites = request.getParameterValues("specialite");
+
                 FiltreMedecin filtreMedecin = new FiltreMedecin();
-                if (nom != null) {
-                    if (!nom.trim().equals("")) {
+                if (nom != null && !nom.isEmpty()) {
                         filtreMedecin.setNom(nom.trim());
-                    }
                 }
                 if (strIdSpecialites != null) {
                     int[] idSpecialites = new int[strIdSpecialites.length];
@@ -56,31 +50,29 @@ public class MedecinServlet extends HttpServlet {
                     }
                     filtreMedecin.setSpecialite(idSpecialites);
                 }
+
                 try {
-                    List<Specialite> listSpecialites = Specialite.findAll();
+                    setAttributeListSpecialites(request);
                     List<Medecin> listMedecins = Medecin.findWithFilter(filtreMedecin);
-                    request.setAttribute("listSpecialites", listSpecialites);
                     request.setAttribute("listMedecins", listMedecins);
-                    request.getRequestDispatcher("medecin/list.jsp").forward(request, response);
+                    dispatcher(request, response, LIST);
                 } catch (Exception e) {
                     request.setAttribute("exception", e);
-                    request.getRequestDispatcher("medecin/list.jsp").forward(request, response);
+                    dispatcher(request, response, LIST);
                     e.printStackTrace();
                     throw new ServletException(e);
                 }
             }
-
-            // Tsisy action : Liste des Medecins
+            // LISTE DES MEDECINS SANS FILTRE
         } else {
             try {
-                List<Specialite> listSpecialites = Specialite.findAll();
-                request.setAttribute("listSpecialites", listSpecialites);
+                setAttributeListSpecialites(request);
                 List<Medecin> listMedecins = Medecin.findAll();
                 request.setAttribute("listMedecins", listMedecins);
-                request.getRequestDispatcher("medecin/list.jsp").forward(request, response);
+                dispatcher(request, response, LIST);
             } catch (Exception e) {
                 request.setAttribute("exception", e);
-                request.getRequestDispatcher("medecin/list.jsp").forward(request, response);
+                dispatcher(request, response, LIST);
                 e.printStackTrace();
                 throw new ServletException(e);
             }
@@ -90,8 +82,7 @@ public class MedecinServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        // Maka valeur retraretra
+        // ENREGISTREMENT DU MEDECIN
         String nom = request.getParameter("nom");
         String prenom = request.getParameter("prenom");
         String lieuNaissance = request.getParameter("lieuNaissance");
@@ -106,7 +97,6 @@ public class MedecinServlet extends HttpServlet {
             }
         }
 
-        // Creation du Medecin
         Medecin medecin = new Medecin();
         medecin.setNom(nom);
         medecin.setPrenom(prenom);
@@ -115,7 +105,6 @@ public class MedecinServlet extends HttpServlet {
         medecin.setDateNaissance(dateNaissance);
         medecin.setListSpecialites(listSpecialites);
 
-        // Enregistrement et redirection
         try {
             medecin.save();
             response.sendRedirect("medecin");
@@ -125,5 +114,17 @@ public class MedecinServlet extends HttpServlet {
             throw new ServletException(e);
         }
         return;
+    }
+
+    // METHOD UTILITAIRE
+    public void dispatcher(HttpServletRequest request, HttpServletResponse response, String page)
+            throws ServletException, IOException {
+        RequestDispatcher dispatcher = request.getRequestDispatcher(page);
+        dispatcher.forward(request, response);
+    }
+
+    public void setAttributeListSpecialites(HttpServletRequest request) throws Exception {
+        List<Specialite> listSpecialites = Specialite.findAll();
+        request.setAttribute("listSpecialites", listSpecialites);
     }
 }

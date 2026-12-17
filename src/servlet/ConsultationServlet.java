@@ -19,27 +19,27 @@ import model.Patient;
 
 public class ConsultationServlet extends HttpServlet {
 
+    private final String FORM = "/consultation/form.jsp";
+    private final String LIST = "/consultation/list.jsp";
+    private final String FICHE = "/consultation/fiche.jsp";
+
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String action = request.getParameter("action");
 
         if (action != null) {
-            // show form (consultation/action=S)
+
+            // LE FORMULAIRE DE CONSULTATION
             if ("S".equals(action)) {
                 try {
-                    request.setAttribute("listEtablissements", EtablissementMedical.findAll());
-                    request.setAttribute("listPatients", Patient.findAll());
-                    request.setAttribute("listMedecins", Medecin.findAll());
-                    RequestDispatcher dispatcher = request.getRequestDispatcher("/consultation/form.jsp");
-                    dispatcher.forward(request, response);
+                    setAttributeListes(request);
+                    dispatcher(request, response, FORM);
                 } catch (Exception e) {
                     e.printStackTrace();
                     request.setAttribute("exception", e);
-                    RequestDispatcher dispatcher = request.getRequestDispatcher("/consultation/form.jsp");
-                    dispatcher.forward(request, response);
+                    dispatcher(request, response, FORM);
                 }
-
-                // fiche consultation (consultation/action=FICHE&id=...)
+                // LA FICHE D'UNE CONSULTATIONS
             } else if ("FICHE".equals(action)) {
                 try {
                     int consultationId = Integer.parseInt(request.getParameter("id"));
@@ -47,23 +47,20 @@ public class ConsultationServlet extends HttpServlet {
                     consultation.setId(consultationId);
                     consultation.findById();
                     request.setAttribute("consultation", consultation);
-                    RequestDispatcher dispatcher = request.getRequestDispatcher("/consultation/fiche.jsp");
-                    dispatcher.forward(request, response);
+                    dispatcher(request, response, FICHE);
                 } catch (Exception e) {
                     e.printStackTrace();
                     request.setAttribute("exception", e);
-                    RequestDispatcher dispatcher = request.getRequestDispatcher("/consultation/fiche.jsp");
-                    dispatcher.forward(request, response);
+                    dispatcher(request, response, FICHE);
                 }
-                // filtrer consultations (consultation/action=F)
+                // LISTE DES CONSULTATIONS AVEC FILTRE
             } else if ("F".equals(action)) {
                 try {
-                    FiltreConsultation filtre = new FiltreConsultation();
-
                     String patientId = request.getParameter("patient");
                     String medecinId = request.getParameter("medecin");
                     String etablissementId = request.getParameter("etablissement");
-
+                    
+                    FiltreConsultation filtre = new FiltreConsultation();
                     if (patientId != null && !patientId.isEmpty()) {
                         filtre.setPatientId(Integer.parseInt(patientId));
                     }
@@ -73,28 +70,24 @@ public class ConsultationServlet extends HttpServlet {
                     if (etablissementId != null && !etablissementId.isEmpty()) {
                         filtre.setEtablissementId(Integer.parseInt(etablissementId));
                     }
-                    request.setAttribute("listEtablissements", EtablissementMedical.findAll());
-                    request.setAttribute("listPatients", Patient.findAll());
-                    request.setAttribute("listMedecins", Medecin.findAll());
 
+                    setAttributeListes(request);
                     List<Consultation> listConsultations = Consultation.findWithFilter(filtre);
                     request.setAttribute("listConsultations", listConsultations);
-                    RequestDispatcher dispatcher = request.getRequestDispatcher("/consultation/list.jsp");
-                    dispatcher.forward(request, response);
+
+                    dispatcher(request, response, LIST);
                 } catch (Exception e) {
                     e.printStackTrace();
                     request.setAttribute("exception", e);
                     try {
-                        request.setAttribute("listEtablissements", EtablissementMedical.findAll());
-                        request.setAttribute("listPatients", Patient.findAll());
-                        request.setAttribute("listMedecins", Medecin.findAll());
+                        setAttributeListes(request);
                     } catch (Exception e2) {
                         e2.printStackTrace();
                     }
-                    RequestDispatcher dispatcher = request.getRequestDispatcher("/consultation/list.jsp");
-                    dispatcher.forward(request, response);
+                    dispatcher(request, response, LIST);
                 }
-                // list consultations (patient)
+
+                // LISTE DES CONSULTATIONS D'UN PATIENT (DANS LA FICHE DU PATIENT)
             } else if (action.equals("CP")) {
                 try {
                     Patient patient = new Patient();
@@ -111,29 +104,26 @@ public class ConsultationServlet extends HttpServlet {
                     response.getWriter().print(e.getMessage());
                 }
             }
-            // list consultations (consultation)
-        } else
 
-        {
+            // LISTE DES CONSULTATIONS SANS FILTRE
+        } else {
             try {
-                request.setAttribute("listEtablissements", EtablissementMedical.findAll());
-                request.setAttribute("listPatients", Patient.findAll());
-                request.setAttribute("listMedecins", Medecin.findAll());
                 List<Consultation> listConsultations = Consultation.findAll();
                 request.setAttribute("listConsultations", listConsultations);
-                RequestDispatcher dispatcher = request.getRequestDispatcher("/consultation/list.jsp");
-                dispatcher.forward(request, response);
+
+                setAttributeListes(request);
+                dispatcher(request, response, LIST);
             } catch (Exception e) {
                 e.printStackTrace();
                 request.setAttribute("exception", e);
-                RequestDispatcher dispatcher = request.getRequestDispatcher("/consultation/list.jsp");
-                dispatcher.forward(request, response);
+                dispatcher(request, response, LIST);
             }
         }
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // ENREGISTREMENT CONSULTATION RAY
         try {
             Patient patient = new Patient();
             patient.setId(Integer.parseInt(request.getParameter("patient")));
@@ -152,8 +142,8 @@ public class ConsultationServlet extends HttpServlet {
             consultation.setTemperature(Double.parseDouble(request.getParameter("temperature")));
             consultation.setPoids(Double.parseDouble(request.getParameter("poids")));
             consultation.setPulsation(Double.parseDouble(request.getParameter("pulsation")));
-            consultation.setPressionSystolique(Integer.parseInt(request.getParameter("pressionSystolique")));
-            consultation.setPressionDiastolique(Integer.parseInt(request.getParameter("pressionDiastolique")));
+            consultation.setPressionSystolique(Double.parseDouble(request.getParameter("pressionSystolique")));
+            consultation.setPressionDiastolique(Double.parseDouble(request.getParameter("pressionDiastolique")));
             consultation.save();
 
             response.sendRedirect(request.getContextPath() + "/consultation");
@@ -162,14 +152,24 @@ public class ConsultationServlet extends HttpServlet {
             e.printStackTrace();
             request.setAttribute("exception", e);
             try {
-                request.setAttribute("listEtablissements", EtablissementMedical.findAll());
-                request.setAttribute("listPatients", Patient.findAll());
-                request.setAttribute("listMedecins", Medecin.findAll());
+                setAttributeListes(request);
             } catch (Exception e2) {
                 e2.printStackTrace();
             }
-            RequestDispatcher dispatcher = request.getRequestDispatcher("/consultation/form.jsp");
-            dispatcher.forward(request, response);
+            dispatcher(request, response, FORM);
         }
+    }
+
+    // METHOD UTILITAIRE
+    public void dispatcher(HttpServletRequest request, HttpServletResponse response, String page)
+            throws ServletException, IOException {
+        RequestDispatcher dispatcher = request.getRequestDispatcher(page);
+        dispatcher.forward(request, response);
+    }
+
+    public void setAttributeListes(HttpServletRequest request) throws Exception {
+        request.setAttribute("listEtablissements", EtablissementMedical.findAll());
+        request.setAttribute("listPatients", Patient.findAll());
+        request.setAttribute("listMedecins", Medecin.findAll());
     }
 }

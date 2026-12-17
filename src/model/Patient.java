@@ -23,22 +23,20 @@ public class Patient {
     private String adresse;
     private List<Consultation> listConsultations;
 
-    
     // >>>>>>>>>>>> CONSTRUCTORS
 
-    
     public Patient(int id) {
         this.id = id;
     }
-    
+
     public Patient() {
     }
 
     public Patient(String nom, String prenom, Date dateNaissance, String lieuNaissance,
             String genre, Integer contact, Long cin, String adresse) {
-                this.nom = nom;
-                this.prenom = prenom;
-                this.dateNaissance = dateNaissance;
+        this.nom = nom;
+        this.prenom = prenom;
+        this.dateNaissance = dateNaissance;
         this.lieuNaissance = lieuNaissance;
         this.genre = genre;
         this.contact = contact;
@@ -104,6 +102,15 @@ public class Patient {
         this.dateNaissance = dateNaissance;
     }
 
+    public void setDateNaissance(String dateNaissance) {
+        Date date = null;
+        try {
+            date = new SimpleDateFormat("yyyy-MM-dd").parse(dateNaissance);
+        } catch (Exception e) {
+        }
+        this.dateNaissance = date;
+    }
+
     public void setLieuNaissance(String lieuNaissance) {
         this.lieuNaissance = lieuNaissance;
     }
@@ -126,7 +133,7 @@ public class Patient {
 
     public void setListConsultations(List<Consultation> listConsultations) {
         this.listConsultations = listConsultations;
-    } 
+    }
     // >>>>>>>>>>>> AUTRE METHODES
 
     public void afficher() {
@@ -169,8 +176,16 @@ public class Patient {
 
             ps.setString(4, getLieuNaissance());
             ps.setString(5, getGenre());
-            ps.setInt(6, getContact());
-            ps.setLong(7, getCin());
+            if (getCin() != null) {
+                ps.setInt(6, getContact());
+            } else {
+                ps.setNull(6, 0);
+            }
+            if (getCin() != null) {
+                ps.setLong(7, getCin());
+            } else {
+                ps.setNull(7, 0);
+            }
             ps.setString(8, getAdresse());
 
             ps.execute();

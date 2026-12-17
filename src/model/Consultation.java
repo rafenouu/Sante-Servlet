@@ -22,8 +22,8 @@ public class Consultation {
     private double temperature;
     private double poids;
     private double pulsation;
-    private int pressionSystolique;
-    private int pressionDiastolique;
+    private double pressionSystolique;
+    private double pressionDiastolique;
 
     // >>>>>>>>>>>> CONSTRUCTORS
 
@@ -72,11 +72,11 @@ public class Consultation {
         return pulsation;
     }
 
-    public int getPressionSystolique() {
+    public double getPressionSystolique() {
         return pressionSystolique;
     }
 
-    public int getPressionDiastolique() {
+    public double getPressionDiastolique() {
         return pressionDiastolique;
     }
 
@@ -130,11 +130,11 @@ public class Consultation {
         this.pulsation = pulsation;
     }
 
-    public void setPressionSystolique(int pressionSystolique) {
+    public void setPressionSystolique(double pressionSystolique) {
         this.pressionSystolique = pressionSystolique;
     }
 
-    public void setPressionDiastolique(int pressionDiastolique) {
+    public void setPressionDiastolique(double pressionDiastolique) {
         this.pressionDiastolique = pressionDiastolique;
     }
 
@@ -160,8 +160,8 @@ public class Consultation {
             ps.setDouble(7, getTemperature());
             ps.setDouble(8, getPoids());
             ps.setDouble(9, getPulsation());
-            ps.setInt(10, getPressionSystolique());
-            ps.setInt(11, getPressionDiastolique());
+            ps.setDouble(10, getPressionSystolique());
+            ps.setDouble(11, getPressionDiastolique());
             ps.execute();
             rs = ps.getGeneratedKeys();
             if (rs.next()) {

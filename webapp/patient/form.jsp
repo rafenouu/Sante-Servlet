@@ -1,3 +1,6 @@
+<%
+    Exception exception = (Exception) request.getAttribute("exception");
+%>
 <!DOCTYPE html>
 <html lang="fr">
   <head>
@@ -6,10 +9,20 @@
     <title>Formulaire patient</title>
   </head>
   <body>
+
+    <%
+	// S'IL Y A UNE EXCEPTION
+    if (exception != null) {
+        %>
+        <p style="color: red;"><%= exception.getMessage() %></p><br />
+        <button onclick="window.location.href='<%= request.getContextPath() %>/consultation'">List des consultations</button>
+    <%
+    }
+    %>
   
     <h2>Formulaire patient</h2>
 
-    <form action="/Sante_App/patient" method="post">
+    <form action="<%= request.getContextPath() %>/patient" method="post">
       <table border="1">
         <tr>
           <th>Nom</th>
@@ -62,7 +75,7 @@
         </tr>
         <tr>
           <td colspan="2" style="text-align: center">
-            <button type="submit">Enregistrer</button>
+            <button style="width: 300px; "type="submit">Enregistrer</button>
           </td>
         </tr>
       </table>

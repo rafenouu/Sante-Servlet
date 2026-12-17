@@ -232,8 +232,8 @@ public class Medecin {
     public static List<Medecin> findWithFilter(FiltreMedecin filtre) throws Exception {
         String sql = "SELECT m.id, m.nom, m.prenom, m.dateNaissance, m.lieuNaissance, m.genre, s.id, s.libelle " +
                 "FROM medecins m " +
-                "join medecins_specialites ms on m.id = ms.medecin_id " +
-                "join specialites s on ms.specialite_id = s.id " +
+                "left join medecins_specialites ms on m.id = ms.medecin_id " +
+                "left join specialites s on ms.specialite_id = s.id " +
                 "where 1=1 ";
 
         String nomMedecin = filtre.getNom();

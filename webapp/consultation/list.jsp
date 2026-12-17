@@ -7,7 +7,7 @@
 <%
     Exception exception = (Exception) request.getAttribute("exception");
     SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-    
+
     List<EtablissementMedical> listEtablissements = (List<EtablissementMedical>) request.getAttribute("listEtablissements");
     List<Patient> listPatients = (List<Patient>) request.getAttribute("listPatients");
     List<Medecin> listMedecins = (List<Medecin>) request.getAttribute("listMedecins");
@@ -86,7 +86,6 @@
                         <th>Medecin</th>
                         <th>Etablissement</th>
                         <th>Date</th>
-                        <th>-----</th>
                     </tr>
                 </thead>
                 <tbody id="tbody">

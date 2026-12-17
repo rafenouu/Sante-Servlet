@@ -31,7 +31,7 @@
             <p><b>Lieu de Naissance : </b><%= p.getLieuNaissance() %></p>
             <p><b>CIN : </b><%= p.getCin() != null ? p.getCin() : "Non renseigne" %></p>
             <p><b>Contact : </b><%= p.getContact() != null ? p.getContact() : "Non renseigne" %></p>
-            <p><b>Adresse : </b><%= p.getAdresse() != null ? p.getAdresse() : "Non renseigne" %></p>
+            <p><b>Adresse : </b><%= !p.getAdresse().trim().isEmpty() ? p.getAdresse() : "Non renseigne" %></p>
 
             <button onclick="listerConsultations(<%= p.getId() %>)">Lister ses consultation</button>
         <% 

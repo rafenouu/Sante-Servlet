@@ -30,9 +30,8 @@
 
             <%-- FILTRE MEDECIN --%>
             <h2>Filtre Medecin</h2>
-            <form action="/Sante_App/medecin" method="get">
-                <input type="hidden" name="action" value="F">
-
+            <form action="<%= request.getContextPath() %>/medecin">
+                <input type="hidden" name="action" value="F" />
                 <label for="nom">Nom:</label>
                 <input type="text" name="nom" /><br /><br />
                 
@@ -40,11 +39,11 @@
                 <% 
                 for (Specialite specialite : listSpecialites) {
                 %>
-                    <input name="specialite" type="checkbox" value="<%= specialite.getId() %>"><%= specialite.getLibelle() %></option>
+                    <input name="specialite" type="checkbox" value="<%= specialite.getId() %>"><%= specialite.getLibelle() %>
                 <% 
                 } 
                 %>
-
+               <br /><br />
                 <input type="submit" value="Filtrer" />
                 </select>
             </form>
@@ -73,15 +72,22 @@
                             <td><%= m.getNom() %></td>
                             <td><%= m.getPrenom() %></td>
                             <td>
-                            <% 
-
-                            // BOUCLE SPECIALITE DE CHACUN MEDECIN
-                            for (int i = 0; i < m.getListSpecialites().size(); i++) {
-                                out.print(m.getListSpecialites().get(i).getLibelle());
-                                if (i < m.getListSpecialites().size() - 1) {
-                                    out.print(", ");
+                            <%
+                            if(m.getListSpecialites()!=null) {
+                                if (!m.getListSpecialites().isEmpty()) {
+                                    // BOUCLE SPECIALITE DE CHACUN MEDECIN
+                                    for (int i = 0; i < m.getListSpecialites().size(); i++) {
+                                        out.print(m.getListSpecialites().get(i).getLibelle());
+                                        if (i < m.getListSpecialites().size() - 1) {
+                                            out.print(", ");
+                                        }
+                                    }
+                                }else{
+                                %>
+                                <span style="color: red;">Aucune Specialite</span>
+                                <%
                                 }
-                            } 
+                            }
                             %>
                             </td>
                         </tr>
@@ -92,7 +98,7 @@
                     } else {
                     %>
                         <tr>
-                            <td colspan="4">
+                            <td style="text-align: center;" colspan="4">
                                 <span style="color: red;">Aucun Medecin</span>
                             </td>
                         </tr>
@@ -102,10 +108,8 @@
 
                     <%-- BOUTON AJOUTER MEDECIN  --%>
                     <tr>
-                        <td colspan="4">
-                            <button 
-                                style="width: 300px; text-align: center" 
-                                onclick="window.location.href='medecin?action=S'">
+                        <td colspan="4" style="text-align: center;">
+                            <button type="button" style="width: 300px;" onclick="window.location.href='<%= request.getContextPath() %>/medecin?action=S'">
                                 + Nouveau Medecin
                             </button>
                         </td>
